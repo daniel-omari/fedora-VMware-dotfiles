@@ -1,22 +1,19 @@
-Fedora VMware audio fix
+# Fedora VMware Audio Fix
 
-PipeWire defaults cause choppy audio in VMware due to unstable ALSA timer scheduling.
-This setup disables tsched only for VM ALSA nodes and increases buffer sizes safely.
+PipeWire defaults can cause choppy audio in VMware due to unstable ALSA
+timer-based scheduling.
 
-Tested on Fedora + VMware Workstation.
+This setup:
+- Disables ALSA timer scheduling **only for VMware VM audio**
+- Increases buffer sizes safely
+- Leaves system defaults untouched
+- Is update-safe and minimal
 
-How to run:
-On a fresh fedora install:
+Tested on **Fedora + VMware Workstation**.
 
-"
-mkdir -p ~/.config/pipewire/pipewire.conf.d
-mkdir -p ~/.config/wireplumber/wireplumber.conf.d
+## How to install
 
-cp dotfiles/pipewire/pipewire.conf.d/99-vmware.conf \
-   ~/.config/pipewire/pipewire.conf.d/
-
-cp dotfiles/wireplumber/wireplumber.conf.d/50-vmware-alsa.conf \
-   ~/.config/wireplumber/wireplumber.conf.d/
-
-systemctl --user restart wireplumber pipewire pipewire-pulse
-"
+```bash
+git clone git@github.com:daniel-omari/fedora-VMware-dotfiles.git
+cd fedora-VMware-dotfiles
+./install.sh
